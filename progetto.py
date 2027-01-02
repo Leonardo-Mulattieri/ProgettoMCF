@@ -60,7 +60,7 @@ def tempo_di_volo(y0, vy0, g, m, k, punti=1000):
 parser = argparse.ArgumentParser(
     description="Studio del moto parabolico con e senza attrito viscoso.",
     formatter_class=argparse.RawTextHelpFormatter, #per rispettare gli accapo
-    usage="EX: python3 %(prog)s -opzione 1 -x0 0 -y0 0 -g 9.81 -m 1 -k 0.1 -modo-velocita 2 -v0 50 -angolo 45\n"
+    usage="EX: python3 %(prog)s -opzione 1 -x0 0 -y0 0 -g 9.81 -m 1 -k 0.1 -modo_velocita 2 -v0 50 -angolo 45\n"
           "Lascia uno spazio tra il nome e il valore")
 
 parser.add_argument("-opzione", type=int, nargs="+", required=True, choices=[1, 2, 3, 4, 5, 6, 7], metavar = "N",
@@ -100,7 +100,7 @@ args = parser.parse_args()
 
 #Controllo che ci siano tutti i parametri richiesti dalle opzioni scelte
 def richiedi(*nomi):
-    mancanti = ["-" + n.replace("_", "-") for n in nomi if getattr(args, n) is None]
+    mancanti = ["_" + for n in nomi if getattr(args, n) is None]
     if mancanti:
         parser.error("per le opzioni scelte mancano: " + ", ".join(mancanti))
 
@@ -119,9 +119,9 @@ if 7 in args.opzione:
     if args.casuale in ("y0", "k", "v0") and args.min < 0:
         parser.error("per y0, k e v0 serve min >= 0")
     if args.casuale in ("vx0", "vy0") and args.modo_velocita != 1:
-        parser.error("per vx0 e vy0 usa -modo-velocita 1")
+        parser.error("per vx0 e vy0 usa -modo_velocita 1")
     if args.casuale in ("v0", "angolo") and args.modo_velocita != 2:
-        parser.error("per v0 e angolo usa -modo-velocita 2")
+        parser.error("per v0 e angolo usa -modo_velocita 2")
 
 for opzione in args.opzione:
     if opzione == 7:

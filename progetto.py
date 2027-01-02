@@ -426,5 +426,5 @@ for ValoreX in args.opzione:
         ax[0].set_ylabel("y [m]")
         ax[1].set_xlabel("Tempo [s]")
         ax[1].set_ylabel("Velocità [m/s]")
-        fig.colorbar(plt.cm.ScalarMappable(norm=scala, ax = ax, cmap=colori), label=args.casuale)
+        fig.colorbar(plt.cm.ScalarMappable(norm=scala, cmap=colori), ax = ax, label=args.casuale)
         plt.show()

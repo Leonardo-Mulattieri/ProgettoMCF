@@ -78,9 +78,9 @@ parser.add_argument("-x0", type=float, required=True, help="Posizione iniziale s
 parser.add_argument("-y0", type=float, required=True, help="Posizione iniziale sull'asse y [m]\n")
 parser.add_argument("-g", type=float, required=True, help="Accelerazione di gravità [m/s^2]\n")
 parser.add_argument("-m", type=float, required=True, help="Massa del grave [kg]\n")
-parser.add_argument("-k", type=float, help="Coefficente d'attrito viscoso per le opzioni 1, 2, 3\n")
+parser.add_argument("-k", type=float, help="Coefficente d'attrito viscoso per le opzioni 1, 2, 3, 7\n")
 parser.add_argument("-modo_velocita", type=int, choices=[1, 2], metavar="N",
-                    help="Opzioni 1, 2, 3, 5, 6:\n"
+                    help="Opzioni 1, 2, 3, 5, 6, 7:\n"
                          "1 = componenti della velocità iniziale con -vx0 e -vy0\n"
                          "2 = modulo e angolo di lancio con -v0 e -angolo\n\n")
 parser.add_argument("-vx0", type=float,  help="Velocità iniziale sull'asse x [m/s]\n")
@@ -100,7 +100,7 @@ args = parser.parse_args()
 
 #Controllo che ci siano tutti i parametri richiesti dalle opzioni scelte
 def richiedi(*nomi):
-    mancanti = ["_" + for n in nomi if getattr(args, n) is None]
+    mancanti = ["-" + n for n in nomi if getattr(args, n) is None]
     if mancanti:
         parser.error("per le opzioni scelte mancano: " + ", ".join(mancanti))
 
@@ -289,9 +289,9 @@ for ValoreX in args.opzione:
  
         print(titolo)
         print("-"*len(titolo))
-        print(f"{'[Gittata $[m]$ ] :':<30}{GR:<22} | {GI:<22}")
-        print(f"{'[Altezza massima raggiunta $[m]$] :':<30}{hmR:<22} | {hmI:<22}")
-        print(f"{'[Tempo di volo $[m]$] :':<30}{tR:<22} | {tI:<22}")
+        print(f"{'[Gittata [m] ] :':<30}{GR:<22} | {GI:<22}")
+        print(f"{'[Altezza massima raggiunta [m]] :':<30}{hmR:<22} | {hmI:<22}")
+        print(f"{'[Tempo di volo [s]] :':<30}{tR:<22} | {tI:<22}")
 
     elif ValoreX == 4:
         
@@ -356,7 +356,7 @@ for ValoreX in args.opzione:
 
         plt.title("Grafico della variazione del tempo di volo al variare della costante di attrito viscoso", fontsize = 12)
         plt.plot(k0, MTV, color = 'green')
-        plt.ylabel('Tempo di volo del grave')
+        plt.ylabel('Tempo di volo del grave $[s]$')
         plt.xlabel('Coefficente di attrito viscoso')
         plt.show()
 
@@ -388,7 +388,7 @@ for ValoreX in args.opzione:
 
         plt.title("Grafico della variazione dell'altezza massima al variare della costante di attrito viscoso", fontsize = 12)
         plt.plot(k0, MTV, color = 'blue')
-        plt.ylabel('Altezza massima raggiunta dal grave')
+        plt.ylabel('Altezza massima raggiunta dal grave $[m]$')
         plt.xlabel('Coefficente di attrito viscoso')
         plt.show()
 
@@ -422,9 +422,9 @@ for ValoreX in args.opzione:
             ax[1].plot(time, np.sqrt(xarr[:, 1]**2 + yarr[:, 1]**2), color=colori(scala(valore)), alpha=0.7)
 
         ax[0].set_title(f"Monte Carlo: {args.n} casi con {args.casuale} casuale")
-        ax[0].set_xlabel("x [m]")
-        ax[0].set_ylabel("y [m]")
-        ax[1].set_xlabel("Tempo [s]")
-        ax[1].set_ylabel("Velocità [m/s]")
+        ax[0].set_xlabel("x $[m]$")
+        ax[0].set_ylabel("y $[m]$")
+        ax[1].set_xlabel("Tempo $[s]$")
+        ax[1].set_ylabel("Velocità $[m/s]$")
         fig.colorbar(plt.cm.ScalarMappable(norm=scala, cmap=colori), ax = ax, label=args.casuale)
         plt.show()
